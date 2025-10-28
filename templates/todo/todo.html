@@ -1,0 +1,82 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo SPA – Step 1</title>
+  <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+</head>
+<body>
+  <header class="container">
+    <h1 class="app-title">Todo</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <!-- Static form markup, Django-ready: method=post, names set, enctype for future image field -->
+      <form class="todo-form" id="todo-form" method="post" action="/" enctype="multipart/form-data" autocomplete="off">
+        <!-- {% csrf_token %}  (Uncomment inside Django template) -->
+        <label class="sr-only" for="title">Task</label>
+        <input id="title" name="title" type="text" placeholder="Add a task" minlength="1" maxlength="120" required>
+
+        <!-- Optional image field (kept present so we won't edit HTML later) -->
+        <label class="sr-only" for="image">Attachment</label>
+        <input id="image" name="image" type="file" accept="image/*">
+
+        <!-- Hidden checkbox mirror for later (Django BooleanField). Keep unchecked by default. -->
+        <input type="hidden" name="done" value="false">
+
+        <button class="btn" type="submit">Add</button>
+      </form>
+
+      <!-- Placeholder for server-rendered errors (Django will output here) -->
+      <div class="errors" aria-live="polite">
+        <!-- {{ form.non_field_errors }} {{ form.title.errors }} {{ form.image.errors }} -->
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>Tasks</h2>
+        <div class="filters">
+          <button class="chip" aria-pressed="true" type="button">All</button>
+          <button class="chip" type="button">Active</button>
+          <button class="chip" type="button">Completed</button>
+        </div>
+      </div>
+
+      <!-- Static sample list items for visual design only; Django will loop here later -->
+      <ul class="todo-list">
+        <li class="todo-item">
+          <label class="todo-check">
+            <input type="checkbox" disabled checked>
+            <span class="checkmark" aria-hidden="true"></span>
+          </label>
+          <span class="todo-text is-done">Study Django ModelForms</span>
+          <div class="actions">
+            <button class="btn ghost" type="button" disabled>Edit</button>
+            <button class="btn danger" type="button" disabled>Delete</button>
+          </div>
+        </li>
+        <li class="todo-item">
+          <label class="todo-check">
+            <input type="checkbox" disabled>
+            <span class="checkmark" aria-hidden="true"></span>
+          </label>
+          <span class="todo-text">Wire up static & media</span>
+          <div class="actions">
+            <button class="btn ghost" type="button" disabled>Edit</button>
+            <button class="btn danger" type="button" disabled>Delete</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer container">
+      <p class="muted">HTML & CSS only</p>
+    </footer>
+  </main>
+</body>
+</html>
+
