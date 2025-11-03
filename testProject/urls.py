@@ -16,11 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from .views import test_view, todo_view
+from .views import test_view, todo_view, testing_post
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('check/', test_view),
     path('todo/', todo_view),
+    path('testing_post/', testing_post),
 ]

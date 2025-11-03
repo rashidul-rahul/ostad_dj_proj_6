@@ -15,8 +15,8 @@
   <main class="container">
     <section class="card">
       <!-- Static form markup, Django-ready: method=post, names set, enctype for future image field -->
-      <form class="todo-form" id="todo-form" method="post" action="/" enctype="multipart/form-data" autocomplete="off">
-        <!-- {% csrf_token %}  (Uncomment inside Django template) -->
+      <form class="todo-form" id="todo-form" method="post" action="/testing_post/" enctype="multipart/form-data" autocomplete="off">
+       {% csrf_token %}
         <label class="sr-only" for="title">Task</label>
         <input id="title" name="title" type="text" placeholder="Add a task" minlength="1" maxlength="120" required>
 

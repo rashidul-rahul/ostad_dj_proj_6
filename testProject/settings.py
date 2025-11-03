@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # installed app by user
     'core',
+    'todo',
 ]
 
 MIDDLEWARE = [
